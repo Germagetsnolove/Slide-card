@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday MH and by that i mean Meng Horng</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffccd5; /* Brighter pink for flowers */
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.15);
+            max-width: 420px;
+            width: 100%;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+        h1 { font-size: 2rem; color: var(--primary); margin-bottom: 15px; line-height: 1.3; }
+        p { font-size: 1.05rem; line-height: 1.6; margin-bottom: 20px; text-align: left; }
+        .center-text { text-align: center; }
+        .hidden { display: none !important; }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+        }
+        button:hover { background-color: #ff758f; }
+        button:active { transform: scale(0.95); }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 1;
+            top: -10px;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* NEW FLOWER SCREEN (SCREEN 4) STYLES */
+        .flower-card {
+            background: #fff8fa; /* Soft pink-white background */
+            border: 4px solid var(--secondary); /* Pink floral border */
+            position: relative;
+            overflow: hidden; /* Keep flowers inside the card */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around; /* Distribute text and flowers evenly */
+            align-items: center;
+        }
+
+        .screenshot-prompt {
+            background: rgba(255, 255, 255, 0.9); /* Opaque white box */
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+            z-index: 10; /* Keep text above the background flowers */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .flower {
+            position: absolute;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        /* Define a few flower variations and positions */
+        .flower-1 { font-size: 3rem; top: 10%; left: 10%; color: #ff9fb2; }
+        .flower-2 { font-size: 2.5rem; bottom: 15%; right: 12%; color: #ffccd5; }
+        .flower-3 { font-size: 2rem; top: 50%; left: -5%; color: #ffb3c1; }
+        .flower-4 { font-size: 3.5rem; bottom: -5%; left: 30%; color: #ffc2d1; }
+        .flower-5 { font-size: 1.5rem; top: 20%; right: 5%; color: #ffd1dc; }
+        .flower-6 { font-size: 4rem; top: 40%; right: -10%; color: #ffcad4; }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="card">
+        <h1>Happy Birthday steav 🎂</h1>
+        <p class="center-text">I heard its ur birthday today bruh? Me just wanna create ts for u idk if ur gonna like it or nah but up the show must go on</p>
+        <button onclick="nextScreen(1, 2); startConfetti();">Open Surprise ✨</button>
+    </div>
+
+    <div id="screen2" class="card hidden">
+        <h1>Sum questions sennn</h1>
+        <p class="center-text">Do u still love urself take care of urself and still stayin strong like u used to tell me?</p>
+        <div class="quiz-options">
+            <button onclick="handleResponse('not-really')">Not really 👎</button>
+            <button onclick="handleResponse('strong')">Wow strong bruhh 💪</button>
+            <button onclick="handleResponse('trying')">I'm trying... 🥺</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="card hidden">
+        <h1>Happy birthday to u! 🎉</h1>
+        
+        <p id="dynamic-response" style="font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 15px;"></p>
+
+        <p>I hope all the best would happen in ur life and most importantly seeing u finish ur bacii exam and getting good score and go to phnom penh getting away from life u dont really like to start with new friends that can treat u betterrr</p>
+        <p class="center-text" style="font-weight: bold;">good girl wowww</p>
+        <p><strong>To my unforgettable person:</strong> To u the action i did i know ur mad at me and could be tellin ur friends bout and i take it i take every words it just that i dont think im ready for this cause i thought of my bacii examination and knowing i have so little time but hey when im done with it i promise to come right back to like what i used to be n ur know it when the time is right sincerely, Han.</p>
+        <p class="center-text" style="font-size: 1.5rem; margin-bottom: 15px;">🎉 🥳 💖</p>
+        <button id="screenshotBtn">Make this screenshot! 📸</button>
+    </div>
+
+    <div id="screen4" class="card hidden flower-card">
+        
+        <div class="flower flower-1">🌸</div>
+        <div class="flower flower-2">💮</div>
+        <div class="flower flower-3">🌺</div>
+        <div class="flower flower-4">🌸</div>
+        <div class="flower flower-5">🌷</div>
+        <div class="flower flower-6">💮</div>
+
+        <h1 style="color: var(--primary); margin-top: 20px; text-shadow: 0 1px 3px rgba(0,0,0,0.1);">You're Special! 💖</h1>
+        
+        <div class="screenshot-prompt">
+            <h3 style="color: var(--text); font-size: 1.4rem; line-height: 1.4; margin-bottom: 10px;">To MH (Meng Horng) 🎂</h3>
+            <p style="text-align: center; margin: 0; font-size: 1rem;">Here is your special pink floral memory! I hope you have the most wholesome and beautiful birthday ever. <br><br> (Now you can take a real screenshot!)</p>
+        </div>
+
+        <p style="font-size: 2.5rem; margin-top: 15px;">🌸🌷🌺💮</p>
+    </div>
+
+    <script>
+        function nextScreen(current, next) {
+            document.getElementById('screen' + current).classList.add('hidden');
+            document.getElementById('screen' + next).classList.remove('hidden');
+        }
+
+        function handleResponse(choice) {
+            const dynamicText = document.getElementById('dynamic-response');
+
+            if (choice === 'not-really') {
+                dynamicText.innerHTML = "✨ Even if you aren't feeling 100% strong right now, I believe in you and I'm always cheering you on! ✨";
+            } else if (choice === 'strong') {
+                dynamicText.innerHTML = "✨ Love that you're staying so strong! Keep that amazing energy going! ✨";
+            } else if (choice === 'trying') {
+                dynamicText.innerHTML = "✨ Trying is the first step to winning. I'm so proud of you for keeping at it! ✨";
+            }
+            // Move to Screen 3
+            nextScreen(2, 3);
+        }
+
+        // Handle the transition to the fourth "screenshot" screen
+        document.getElementById('screenshotBtn').addEventListener('click', function() {
+            nextScreen(3, 4); // Immediately show Screen 4
+        });
+
+        function startConfetti() {
+            const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#ffccd5'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+    </script>
+</body>
+</html>
